@@ -19,7 +19,7 @@ COPY --from=web /tmp/dashboard-version /tmp/dashboard-version
 RUN version=$(cat /tmp/dashboard-version) \
     && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X github.com/sihuangtech/probelune-dashboard/server/internal/api.version=$version" -o /out/probelune-dashboard ./cmd/server
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 RUN apk add --no-cache ca-certificates tzdata \
     && addgroup -S -g 65532 probelune && adduser -S -u 65532 -G probelune probelune \
     && mkdir /data && chown 65532:65532 /data
