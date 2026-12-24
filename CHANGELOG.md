@@ -4,7 +4,7 @@
 
 Notable changes, grouped by version. Dates are release dates (UTC+8). Downloads and validation notes are on [GitHub Releases](https://github.com/sihuangtech/probelune-dashboard/releases).
 
-## [0.1.3] - 2026-12-25
+## [0.2.0] - 2026-12-25
 
 ### Added
 
@@ -77,7 +77,7 @@ The v0.1.1 source snapshot was refreshed on 2026-11-04.
 - Node registration, client pairing and session management.
 - Public status page, Docker and systemd deployment, and consistent backups of the database and its key.
 
-[0.1.3]: https://github.com/sihuangtech/probelune-dashboard/compare/v0.1.2...v0.1.3
+[0.2.0]: https://github.com/sihuangtech/probelune-dashboard/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/sihuangtech/probelune-dashboard/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/sihuangtech/probelune-dashboard/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/sihuangtech/probelune-dashboard/releases/tag/v0.1.0

@@ -4,7 +4,7 @@
 
 按版本记录主要改动。日期为发布日期（UTC+8）。下载文件和验证说明见 [GitHub Releases](https://github.com/sihuangtech/probelune-dashboard/releases)。
 
-## [0.1.3] - 2026-12-25
+## [0.2.0] - 2026-12-25
 
 ### 新增
 
@@ -77,7 +77,7 @@ v0.1.1 的源码快照于 2026-11-04 更新过。
 - 节点注册、客户端配对和会话管理。
 - 公开状态页、Docker 与 systemd 部署，以及数据库和密钥的一致性备份。
 
-[0.1.3]: https://github.com/sihuangtech/probelune-dashboard/compare/v0.1.2...v0.1.3
+[0.2.0]: https://github.com/sihuangtech/probelune-dashboard/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/sihuangtech/probelune-dashboard/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/sihuangtech/probelune-dashboard/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/sihuangtech/probelune-dashboard/releases/tag/v0.1.0
