@@ -4,6 +4,18 @@
 
 Notable changes, grouped by version. Dates are release dates (UTC+8). Downloads and validation notes are on [GitHub Releases](https://github.com/sihuangtech/probelune-dashboard/releases).
 
+## [Unreleased]
+
+### Added
+
+- Tide panel on the overview: the water level shows the share of healthy monitors, and failing monitors are listed on it.
+
+### Changed
+
+- Overview results are shown in a table that compares every probe location, and it adapts to phone screens.
+- Larger text, stronger contrast and more consistent status colors in the light and dark themes.
+- Redesigned sign-in page and a simpler top bar. History charts now follow the theme.
+
 ## [0.1.3] - 2026-12-25
 
 ### Changed

@@ -29,11 +29,8 @@ const references: Record<string, [string, string]> = {
 </template>
 <style scoped>
 .check-introduction {
-  margin: 18px 0;
-  padding: 18px 20px;
-  background: var(--el-fill-color-light);
-  border-left: 3px solid var(--teal);
-  border-radius: 0 6px 6px 0;
+  margin: 18px 0 24px;
+  max-width: 78ch;
 }
 .introduction-heading {
   display: flex;
@@ -42,16 +39,16 @@ const references: Record<string, [string, string]> = {
   gap: 8px 18px;
 }
 .introduction-heading span {
-  color: var(--teal);
-  font-size: 12px;
-}
-.check-introduction p {
-  margin: 10px 0;
   color: var(--muted);
-  line-height: 1.85;
   font-size: 13px;
 }
+.check-introduction p {
+  margin: 6px 0 4px;
+  color: var(--muted);
+  line-height: 1.75;
+  font-size: 14px;
+}
 .check-introduction a {
-  font-size: 12px;
+  font-size: 13px;
 }
 </style>

@@ -5,6 +5,7 @@ import { LineChart } from 'echarts/charts'
 import { GridComponent, TooltipComponent, LegendComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import type { Bucket, Node } from '../../lib/models'
+import { isDark } from '../../lib/theme'
 echarts.use([LineChart, GridComponent, TooltipComponent, LegendComponent, CanvasRenderer])
 const props = defineProps<{ buckets: Bucket[]; width: number; nodes: Node[] }>()
 const host = ref<HTMLElement>()
@@ -31,14 +32,33 @@ function render() {
       data,
     }
   })
+  const css = getComputedStyle(document.documentElement)
+  const token = (name: string) => css.getPropertyValue(name).trim()
+  const text = { color: token('--muted'), fontFamily: css.fontFamily, fontSize: 12 }
   chart.setOption(
     {
-      color: ['#087f73', '#6090b8', '#b28747', '#997aab'],
-      tooltip: { trigger: 'axis' },
-      legend: { bottom: 0 },
+      color: [1, 2, 3, 4].map((i) => token('--series-' + i)),
+      textStyle: text,
+      tooltip: {
+        trigger: 'axis',
+        backgroundColor: token('--surface'),
+        borderColor: token('--line'),
+        textStyle: { ...text, color: token('--ink') },
+      },
+      legend: { bottom: 0, textStyle: text },
       grid: { left: 55, right: 20, top: 20, bottom: 55 },
-      xAxis: { type: 'time', axisLine: { lineStyle: { color: '#dce4e2' } } },
-      yAxis: { type: 'value', name: 'ms', splitLine: { lineStyle: { color: '#edf1ee' } } },
+      xAxis: {
+        type: 'time',
+        axisLabel: text,
+        axisLine: { lineStyle: { color: token('--line') } },
+      },
+      yAxis: {
+        type: 'value',
+        name: 'ms',
+        axisLabel: text,
+        nameTextStyle: text,
+        splitLine: { lineStyle: { color: token('--line') } },
+      },
       series,
     },
     true,
@@ -53,6 +73,8 @@ onMounted(() => {
   }
 })
 watch(() => props.buckets, render)
+// 主题类名在 watchEffect 中切换，等 DOM 更新后再读取颜色。
+watch(isDark, render, { flush: 'post' })
 onUnmounted(() => {
   observer?.disconnect()
   chart?.dispose()

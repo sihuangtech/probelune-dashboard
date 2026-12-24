@@ -4,6 +4,7 @@ import { api, user } from '../lib/api'
 import type { User } from '../lib/models'
 import { t } from '../lib/i18n'
 import AppTools from '../components/AppTools.vue'
+import TideWater from '../components/TideWater.vue'
 const props = defineProps<{ initialized: boolean; demoAvailable: boolean }>()
 const emit = defineEmits<{ signedIn: [] }>()
 const form = reactive({ username: '', password: '', setupToken: '' })
@@ -44,22 +45,18 @@ async function enterDemo() {
 <template>
   <div class="login-layout">
     <section class="login-story">
-      <div class="brand"><span class="brand-orbit">◒</span>{{ t('appName') }}</div>
-      <span class="eyebrow">{{ t('loginEyebrow') }}</span>
-      <h1>{{ t('tagline') }}</h1>
-      <div class="orbital-map">
-        <span class="orbit o1" /><span class="orbit o2" /><span class="orbit o3" /><b>{{
-          t('appName')
-        }}</b>
+      <TideWater :level="38" />
+      <div class="brand">
+        <img src="/favicon.svg" alt="" width="40" height="40" />{{ t('appName') }}
       </div>
+      <h1>{{ t('tagline') }}</h1>
       <p>{{ t('nodeHint') }}</p>
     </section>
     <div class="login-panel">
       <header class="entry-tools"><AppTools /></header>
       <section class="login-form">
-        <p class="eyebrow">{{ t('loginHeading') }}</p>
-        <h2>{{ t('connect') }}</h2>
-        <p class="muted">{{ t(initialized ? 'login' : 'secureHint') }}</p>
+        <h2>{{ t('loginHeading') }}</h2>
+        <p class="muted">{{ t(initialized ? 'connect' : 'secureHint') }}</p>
         <el-form label-position="top" @submit.prevent="submit"
           ><el-form-item :label="t('username')"
             ><el-input v-model="form.username" autocomplete="username" /></el-form-item

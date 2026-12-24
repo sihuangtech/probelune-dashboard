@@ -61,7 +61,7 @@ watch(user, async (current) => {
     <div v-else-if="!ready" class="entry-layout">
       <header class="entry-tools"><AppTools /></header>
       <div class="boot-screen">
-        <span class="brand-orbit">◒</span>
+        <img src="/favicon.svg" alt="" width="56" height="56" />
         <h1>{{ t('appName') }}</h1>
         <p>{{ error || t('loading') }}</p>
         <el-button v-if="error" @click="load">{{ t('retry') }}</el-button>

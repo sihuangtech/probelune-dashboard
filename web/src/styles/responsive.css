@@ -1,18 +1,3 @@
-@keyframes enter {
-  from {
-    opacity: 0.2;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .page-content {
-    animation: none;
-  }
-}
 @media (max-width: 1100px) {
   .topbar {
     flex-wrap: wrap;
@@ -21,18 +6,13 @@
   .topbar-actions {
     display: contents;
   }
-  .topbar .page-breadcrumb {
-    flex: 1;
-  }
   .topbar .account {
     border: 0;
     padding: 0;
   }
   .topbar .app-tools {
     order: 1;
-    width: 100%;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
+    margin-inline-start: auto;
   }
 }
 @media (max-width: 1000px) {
@@ -46,9 +26,6 @@
   }
   .page-content {
     padding: 24px;
-  }
-  .stat-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
   .login-story {
     padding: 40px;
@@ -67,8 +44,7 @@
     display: block;
   }
   .sidebar .brand,
-  .sidebar-bottom,
-  .nav-caption {
+  .sidebar-bottom {
     display: none;
   }
   .sidebar nav {
@@ -79,7 +55,7 @@
   .sidebar nav a {
     flex-shrink: 0;
     padding: 8px;
-    font-size: 11px;
+    font-size: 14px;
     gap: 5px;
   }
   .sidebar nav a .el-icon {
@@ -93,11 +69,7 @@
     margin: 0;
   }
   .topbar {
-    min-height: 55px;
-    padding: 14px 16px;
-  }
-  .topbar .eyebrow {
-    display: none;
+    padding: 14px 16px 0;
   }
   .page-content {
     padding: 22px 16px;
@@ -117,34 +89,19 @@
   .account .role-label {
     display: none;
   }
-  .stat-grid {
-    gap: 10px;
-  }
-  .stat-card {
-    padding: 16px;
-  }
-  .stat-card .value {
-    font-size: 27px;
-  }
-  .matrix {
-    display: none;
-  }
   .login-layout {
     display: block;
   }
   .login-story {
-    min-height: 250px;
-    padding: 80px 28px 20px;
+    min-height: 300px;
+    padding: 84px 24px 72px;
   }
   .login-story .brand {
-    top: 25px;
+    top: 24px;
   }
   .login-story h1 {
     font-size: 28px;
-    margin: 12px 0;
-  }
-  .orbital-map {
-    display: none;
+    margin: 0;
   }
   .login-form {
     padding: 30px 25px;
@@ -195,9 +152,6 @@
   }
   .result-meta {
     grid-template-columns: minmax(72px, 32%) minmax(0, 1fr);
-  }
-  .stat-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .el-dialog {
     margin-top: 12px;

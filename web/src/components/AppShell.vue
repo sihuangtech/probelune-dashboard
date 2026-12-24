@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { version } from '../../package.json'
-import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { Monitor, Connection, Aim, Bell, Setting, Grid, Warning } from '@element-plus/icons-vue'
 import { api, user } from '../lib/api'
@@ -16,12 +15,6 @@ const navigation = [
   { path: '/alerts', key: 'alerts', icon: Bell },
   { path: '/settings', key: 'settings', icon: Setting },
 ]
-const title = computed(
-  () =>
-    navigation.find(
-      (n) => n.path === route.path || (n.path !== '/' && route.path.startsWith(n.path)),
-    )?.key || 'overview',
-)
 async function logout() {
   await api('/auth/logout', 'POST')
   user.value = null
@@ -31,9 +24,10 @@ async function logout() {
   <div class="workspace">
     <aside class="sidebar">
       <router-link to="/" class="brand"
-        ><span class="brand-orbit">◒</span><span>{{ t('appName') }}</span></router-link
+        ><img src="/favicon.svg" alt="" width="34" height="34" /><span>{{
+          t('appName')
+        }}</span></router-link
       >
-      <p class="eyebrow nav-caption">{{ t('monitorNetwork') }}</p>
       <nav :aria-label="t('navigation')">
         <router-link
           v-for="item in navigation"
@@ -53,9 +47,7 @@ async function logout() {
     </aside>
     <div class="content-shell">
       <header class="topbar">
-        <div class="page-breadcrumb">
-          <span class="eyebrow">{{ t('appName') }} / </span><strong>{{ t(title) }}</strong>
-        </div>
+        <p v-if="user?.id === 'demo-user'" class="demo-note">{{ t('demoReadOnlyBanner') }}</p>
         <div class="topbar-actions">
           <AppTools />
           <div class="account">
@@ -65,13 +57,6 @@ async function logout() {
           </div>
         </div>
       </header>
-      <el-alert
-        v-if="user?.id === 'demo-user'"
-        class="demo-banner"
-        type="info"
-        :closable="false"
-        :title="t('demoReadOnlyBanner')"
-      />
       <main class="page-content"><router-view /></main>
       <footer>
         {{ t('appName') }} - {{ t('tagline') }} |

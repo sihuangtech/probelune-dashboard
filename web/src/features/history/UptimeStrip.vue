@@ -117,7 +117,7 @@ const above = ref(false)
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .uptime-stats {
   margin-bottom: 14px;
@@ -137,7 +137,7 @@ strong {
   border: 0;
   border-radius: 2px;
   padding: 0;
-  height: 28px;
+  height: 34px;
   min-width: 0;
   transition: transform 0.12s;
 }
@@ -148,19 +148,19 @@ strong {
   outline-offset: 1px;
 }
 .healthy {
-  background: #19967e;
+  background: var(--state-healthy);
 }
 .partial {
-  background: #d9a23d;
+  background: var(--state-partial);
 }
 .down {
-  background: #cb5753;
+  background: var(--state-down);
 }
 .incomplete {
   background: repeating-linear-gradient(135deg, #8bbeb1 0 3px, #dcebe5 3px 6px);
 }
 .unknown {
-  background: #d9e1df;
+  background: var(--line);
 }
 .uptime-axis {
   margin-top: 10px;
@@ -171,7 +171,7 @@ strong {
   flex-wrap: wrap;
   margin-top: 14px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 .uptime-legend span {
   display: inline-flex;

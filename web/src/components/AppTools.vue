@@ -8,7 +8,6 @@ import { theme } from '../lib/theme'
 <template>
   <div class="app-tools">
     <label
-      ><span>{{ t('language') }}</span
       ><select
         class="language-toggle"
         v-model="languagePreference"
@@ -20,7 +19,6 @@ import { theme } from '../lib/theme'
       </select></label
     >
     <label
-      ><span>{{ t('theme') }}</span
       ><select v-model="theme" class="theme-toggle" :aria-label="t('theme')" :title="t('theme')">
         <option v-for="mode in ['light', 'dark', 'system']" :key="mode" :value="mode">
           {{ t('theme' + mode[0]!.toUpperCase() + mode.slice(1)) }}
@@ -39,17 +37,3 @@ import { theme } from '../lib/theme'
     </a>
   </div>
 </template>
-
-<style scoped>
-label {
-  min-width: 0;
-}
-label span {
-  display: block;
-  font-size: 11px;
-  color: var(--muted);
-}
-.github-link {
-  align-self: end;
-}
-</style>

@@ -67,7 +67,6 @@ async function change(m: Monitor, key: 'enabled' | 'archived') {
 <template>
   <div class="page-title">
     <div>
-      <p class="eyebrow">{{ t('servicesEyebrow') }}</p>
       <h1>{{ t('monitors') }}</h1>
     </div>
     <el-button v-if="canEdit" type="primary" @click="edit()">+ {{ t('add') }}</el-button>
