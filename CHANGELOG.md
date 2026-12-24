@@ -21,6 +21,10 @@ Notable changes, grouped by version. Dates are release dates (UTC+8). Downloads 
 - Web dependencies updated, including Vue 3.5.48, Element Plus 2.14.10, Vue Router 5.7.7, Vue I18n 11.6.0 and Vite 8.4.6.
 - Server modules updated, including `golang.org/x/crypto` 0.62.0, `golang.org/x/oauth2` 0.38.0 and `modernc.org/sqlite` 1.64.0.
 
+### Fixed
+
+- Open incidents are now closed when their monitor is archived or paused, or their node is disabled or revoked. The timeline records the reason, and no recovery notification is sent.
+
 ### Security
 
 - Web dependency updates resolve every advisory reported by `npm audit`, including a critical one in the Vite development server.

@@ -4,6 +4,7 @@ import (
 	"github.com/gin-gonic/gin"
 	ct "github.com/sihuangtech/probelune-contracts"
 	"github.com/sihuangtech/probelune-dashboard/server/internal/model"
+	"log/slog"
 	"sort"
 	"strings"
 )
@@ -77,9 +78,48 @@ func (s *Server) incidentAction(c *gin.Context) {
 	}
 }
 
+// 停用后不再有新结果，未恢复的事件永远等不到恢复条件，因此直接关闭。
+// 这不代表目标已恢复，所以不发送恢复通知；重新启用后仍异常会生成新事件。
+func (s *Server) closeStopped(incidents []model.Incident, monitors []ct.Monitor, nodes []model.Node) {
+	reasons := map[string]string{}
+	for _, m := range monitors {
+		if m.Archived {
+			reasons["monitor:"+m.ID] = "监测已归档，事件关闭；未确认恢复"
+		} else if !m.Enabled {
+			reasons["monitor:"+m.ID] = "监测已暂停，事件关闭；未确认恢复"
+		}
+	}
+	for _, n := range nodes {
+		if n.Revoked {
+			reasons["node:"+n.ID] = "节点已撤销，事件关闭；未确认恢复"
+		} else if !n.Enabled {
+			reasons["node:"+n.ID] = "节点已停用，事件关闭；未确认恢复"
+		}
+	}
+	for i := range incidents {
+		v := &incidents[i]
+		key := "monitor:" + v.MonitorID
+		if v.MonitorID == "" {
+			key = "node:" + v.NodeID
+		}
+		reason := reasons[key]
+		if v.RecoveredAt != 0 || reason == "" {
+			continue
+		}
+		v.RecoveredAt = Now()
+		v.Events = append(v.Events, model.Event{At: Now(), Kind: "closed", Message: reason})
+		if err := s.Store.Put("incident", v.ID, v); err != nil {
+			slog.Error("事件关闭失败", "error", err)
+		}
+	}
+}
+
 func (s *Server) reconcile() {
 	incidents := all[model.Incident](s, "incident")
-	for _, m := range all[ct.Monitor](s, "monitor") {
+	monitors := all[ct.Monitor](s, "monitor")
+	nodes := all[model.Node](s, "node")
+	s.closeStopped(incidents, monitors, nodes)
+	for _, m := range monitors {
 		if !m.Enabled || m.Archived {
 			continue
 		}
@@ -136,7 +176,7 @@ func (s *Server) reconcile() {
 			}
 		}
 	}
-	for _, n := range all[model.Node](s, "node") {
+	for _, n := range nodes {
 		if !n.Enabled || n.Revoked || n.LastSeen == 0 {
 			continue
 		}
