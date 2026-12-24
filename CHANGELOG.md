@@ -4,13 +4,19 @@
 
 Notable changes, grouped by version. Dates are release dates (UTC+8). Downloads and validation notes are on [GitHub Releases](https://github.com/sihuangtech/probelune-dashboard/releases).
 
-## [Unreleased]
+## [0.1.3] - 2026-12-25
 
 ### Changed
 
 - Container web build uses Node.js 26.15.0 (previously 26.13.1).
 - Container server build uses Go 1.27.5 (previously 1.27.3).
 - Container runtime uses Alpine 3.25.1 (previously 3.24.4).
+- Web dependencies updated, including Vue 3.5.48, Element Plus 2.14.10, Vue Router 5.7.7, Vue I18n 11.6.0 and Vite 8.4.6.
+- Server modules updated, including `golang.org/x/crypto` 0.62.0, `golang.org/x/oauth2` 0.38.0 and `modernc.org/sqlite` 1.64.0.
+
+### Security
+
+- Web dependency updates resolve every advisory reported by `npm audit`, including a critical one in the Vite development server.
 
 ## [0.1.2] - 2026-11-24
 
@@ -64,7 +70,7 @@ The v0.1.1 source snapshot was refreshed on 2026-11-04.
 - Node registration, client pairing and session management.
 - Public status page, Docker and systemd deployment, and consistent backups of the database and its key.
 
-[Unreleased]: https://github.com/sihuangtech/probelune-dashboard/compare/v0.1.2...main
+[0.1.3]: https://github.com/sihuangtech/probelune-dashboard/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/sihuangtech/probelune-dashboard/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/sihuangtech/probelune-dashboard/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/sihuangtech/probelune-dashboard/releases/tag/v0.1.0

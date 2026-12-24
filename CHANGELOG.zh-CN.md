@@ -4,13 +4,19 @@
 
 按版本记录主要改动。日期为发布日期（UTC+8）。下载文件和验证说明见 [GitHub Releases](https://github.com/sihuangtech/probelune-dashboard/releases)。
 
-## [未发布]
+## [0.1.3] - 2026-12-25
 
 ### 变更
 
 - 容器网页构建环境升级到 Node.js 26.15.0（原为 26.13.1）。
 - 容器服务端编译环境升级到 Go 1.27.5（原为 1.27.3）。
 - 容器运行环境升级到 Alpine 3.25.1（原为 3.24.4）。
+- 更新网页依赖，包括 Vue 3.5.48、Element Plus 2.14.10、Vue Router 5.7.7、Vue I18n 11.6.0 和 Vite 8.4.6。
+- 更新服务端模块，包括 `golang.org/x/crypto` 0.62.0、`golang.org/x/oauth2` 0.38.0 和 `modernc.org/sqlite` 1.64.0。
+
+### 安全
+
+- 更新网页依赖后，`npm audit` 报告的漏洞已全部消除，其中包括 Vite 开发服务器的一个严重漏洞。
 
 ## [0.1.2] - 2026-11-24
 
@@ -64,7 +70,7 @@ v0.1.1 的源码快照于 2026-11-04 更新过。
 - 节点注册、客户端配对和会话管理。
 - 公开状态页、Docker 与 systemd 部署，以及数据库和密钥的一致性备份。
 
-[未发布]: https://github.com/sihuangtech/probelune-dashboard/compare/v0.1.2...main
+[0.1.3]: https://github.com/sihuangtech/probelune-dashboard/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/sihuangtech/probelune-dashboard/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/sihuangtech/probelune-dashboard/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/sihuangtech/probelune-dashboard/releases/tag/v0.1.0
