@@ -107,7 +107,7 @@ UDP 检测支持 UTF-8/HEX 请求与可选响应内容断言，必须收到非�
 4. [依赖记录](docs/DEPENDENCIES.md)：核对过的版本与更新方式。
 5. [API 文档](https://github.com/sihuangtech/probelune-contracts/tree/main/docs)：HTTP 接口与节点协议。
 6. [验收记录](https://github.com/sihuangtech/probelune/blob/main/docs/acceptance.md)：已验证结果及环境边界。
-7. [发布记录](https://github.com/sihuangtech/probelune-dashboard/releases)
+7. [更新日志](CHANGELOG.zh-CN.md)、[发布记录](https://github.com/sihuangtech/probelune-dashboard/releases)
 8. [贡献指南](CONTRIBUTING.md)
 9. [安全报告](SECURITY.md)
 

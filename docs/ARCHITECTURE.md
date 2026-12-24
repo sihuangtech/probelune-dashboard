@@ -16,7 +16,7 @@ server/
 deploy/ scripts/ docs/
 ```
 
-All repositories and Go dependencies use `v0.1.0`, including certificate-lifetime assertions. The maintainer explicitly republished this tag with the current implementation. Release notes are maintained on GitHub; local changelogs are removed and ignored.
+All repositories and Go dependencies use `v0.1.0`, including certificate-lifetime assertions. The maintainer explicitly republished this tag with the current implementation. Release notes are maintained on GitHub, and each repository keeps `CHANGELOG.md` and `CHANGELOG.zh-CN.md` with one section per version.
 
 The Vue web app and Go server are built from this repository. Production builds place the executable and web assets in `dist/`; the server serves the web assets and API from one address.
 

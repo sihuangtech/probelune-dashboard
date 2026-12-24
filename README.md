@@ -114,7 +114,7 @@ For live web development, run the Go server on port 8080, then run `npm ci` and 
 4. [Dependencies](docs/DEPENDENCIES.md): verified versions and update policy.
 5. [API](https://github.com/sihuangtech/probelune-contracts/tree/main/docs): HTTP endpoints and node protocol.
 6. [Acceptance](https://github.com/sihuangtech/probelune/blob/main/docs/acceptance.md): observed results and remaining deployment checks.
-7. [Releases](https://github.com/sihuangtech/probelune-dashboard/releases)
+7. [Changelog](CHANGELOG.md), [Releases](https://github.com/sihuangtech/probelune-dashboard/releases)
 8. [Contributing](CONTRIBUTING.md)
 9. [Security](SECURITY.md)
 
